@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Rokia 🌹🌷</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: pink; /* solid pink background */
+    font-family: 'Segoe UI', sans-serif;
+    cursor: crosshair;
+}
+
+h1 {
+    position: fixed;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    color: black; /* black text */
+    font-size: 2.6em;
+    text-shadow: 0 0 15px rgba(0,0,0,0.4);
+    z-index: 10;
+}
+
+#letter {
+    position: fixed;
+    bottom: 50px;
+    width: 100%;
+    text-align: center;
+    color: black; /* black text */
+    font-size: 1.7em;
+    padding: 0 25px;
+    text-shadow: 0 0 15px rgba(0,0,0,0.5);
+    z-index: 10;
+    min-height: 120px;
+}
+
+.flower {
+    position: absolute;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+}
+
+.petal {
+    position: absolute;
+    width: 22px;
+    height: 36px;
+    border-radius: 50% 50% 50% 50%;
+    transform-origin: bottom center;
+}
+
+.center {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    background: gold;
+    border-radius: 50%;
+    top: 18px;
+    left: 18px;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-140px) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Hello Rokia 🌹🌷</h1>
+<div id="letter"></div>
+
+<!-- Romantic music -->
+<audio id="music" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9d7f9f80df.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* ================= FLOWERS ================= */
+function createFlower(x = Math.random() * window.innerWidth, y = window.innerHeight + 60) {
+    const flower = document.createElement("div");
+    flower.className = "flower";
+
+    const size = Math.random() * 18 + 30;
+    flower.style.width = size + "px";
+    flower.style.height = size + "px";
+    flower.style.left = x + "px";
+    flower.style.top = y + "px";
+    flower.style.animationDuration = (Math.random() * 6 + 6) + "s";
+
+    const rose = ["#c9184a", "#ff4d6d"];
+    const tulip = ["#ff8fab", "#ffb3c6"];
+    const colors = Math.random() > 0.5 ? rose : tulip;
+
+    for (let i = 0; i < 6; i++) {
+        const petal = document.createElement("div");
+        petal.className = "petal";
+        petal.style.background = colors[Math.floor(Math.random() * colors.length)];
+        petal.style.transform = `rotate(${i * 60}deg) translateY(-12px)`;
+        flower.appendChild(petal);
+    }
+
+    const center = document.createElement("div");
+    center.className = "center";
+    flower.appendChild(center);
+
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 13000);
+}
+
+// Continuous bloom
+setInterval(createFlower, 450);
+
+// Mouse flower trail
+document.addEventListener("mousemove", e => {
+    if (Math.random() > 0.85) {
+        createFlower(e.clientX, e.clientY);
+    }
+});
+
+/* ================= LOVE LETTER ================= */
+const text = `Rokia,
+
+If love had a language,
+it would sound like your name.
+
+You are the calm in my chaos,
+the color in my ordinary days,
+the reason my heart believes in beautiful things.
+
+Like tulips and roses,
+you bloom softly,
+yet you leave a mark forever.
+
+This little world of flowers
+exists for one reason only:
+
+You. ❤️
+
+Enjoy this little surprise, made just for you!`;
+
+let index = 0;
+function typeLetter() {
+    if (index < text.length) {
+        document.getElementById("letter").innerHTML += text[index] === "\n" ? "<br>" : text[index];
+        index++;
+        setTimeout(typeLetter, 55);
+    }
+}
+
+// Start typing immediately
+typeLetter();
+</script>
+
+</body>
+</html>
